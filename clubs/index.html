@@ -76,6 +76,34 @@
     .contact-block .email-text a { color: var(--green-dark); font-weight: 600; }
     .contact-block .site-url { margin-top: 6px; font-size: 0.88rem; color: var(--text-muted); }
 
+
+    /* Get started form (#213) */
+    .enquiry { margin-top: 38px; padding: 26px; border: 2px solid var(--green); border-radius: var(--radius); }
+    .enquiry h2 { font-size: 1.25rem; font-weight: 800; color: var(--green-dark); margin-bottom: 6px; }
+    .enquiry p.lead { font-size: 0.95rem; line-height: 1.6; color: var(--text-muted); margin-bottom: 18px; }
+    .enquiry label, .enquiry legend { display: block; font-size: 0.9rem; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .enquiry .opt { font-weight: 400; color: var(--text-muted); }
+    .enquiry .field { margin-bottom: 16px; }
+    .enquiry input[type=text], .enquiry input[type=email], .enquiry select, .enquiry textarea {
+      width: 100%; font: inherit; font-size: 1rem; padding: 10px 12px; border: 1px solid #c8cfc8; border-radius: 8px; background: var(--white); color: var(--text);
+    }
+    .enquiry textarea { min-height: 96px; resize: vertical; }
+    .enquiry input:focus, .enquiry select:focus, .enquiry textarea:focus { outline: 2px solid var(--green-light); outline-offset: 1px; }
+    .enquiry fieldset { border: none; margin-bottom: 16px; }
+    .enquiry .choices { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+    .enquiry .choices label { display: inline-flex; align-items: center; gap: 6px; font-weight: 400; margin: 0; }
+    .enquiry a { color: var(--green-dark); font-weight: 600; }
+    .enquiry .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .enquiry button {
+      background: var(--green); color: var(--white); border: none; border-radius: 8px; font: inherit; font-weight: 700; font-size: 1rem; padding: 12px 26px; cursor: pointer;
+    }
+    .enquiry button:hover { background: var(--green-dark); }
+    .enquiry button:disabled { opacity: 0.6; cursor: default; }
+    .enquiry .status { margin-top: 12px; font-size: 0.95rem; line-height: 1.5; min-height: 1.2em; }
+    .enquiry .status.ok { color: var(--green-dark); font-weight: 700; }
+    .enquiry .status.err { color: #b3261e; }
+    @media (max-width: 600px) { .enquiry { padding: 18px 16px; } }
+
     .print-hint { text-align: center; margin-top: 30px; font-size: 0.82rem; color: var(--text-muted); }
 
     footer { text-align: center; padding: 20px; font-size: 0.8rem; color: var(--text-muted); }
@@ -85,7 +113,7 @@
       .topbar, .print-hint, footer { display: none; }
       .page { padding: 0; max-width: none; }
       .block { background: none; border: 1px solid #ccc; border-left: 4px solid #2E7D32; break-inside: avoid; }
-      .contact-block a.email-btn { display: none; }
+      .contact-block a.email-btn, .enquiry { display: none; }
       .contact-block .email-text { font-size: 1rem; }
       body { color: #000; font-size: 9.5pt; }
       @page { size: A4; margin: 10mm 12mm; }
@@ -176,8 +204,56 @@
       </ul>
     </div>
 
+    <form class="enquiry" id="enquiry" novalidate>
+      <h2>Get started</h2>
+      <p class="lead">Tell us about your club and we'll be in touch, usually within a couple of days.</p>
+      <div class="field">
+        <label for="e-club">Club name</label>
+        <input type="text" id="e-club" name="clubName" maxlength="120" autocomplete="organization" required />
+      </div>
+      <div class="field">
+        <label for="e-name">Your name</label>
+        <input type="text" id="e-name" name="contactName" maxlength="80" autocomplete="name" required />
+      </div>
+      <div class="field">
+        <label for="e-email">Email</label>
+        <input type="email" id="e-email" name="email" maxlength="200" autocomplete="email" required />
+      </div>
+      <div class="field">
+        <label for="e-heard">How did you hear about SquadManager Pro? <span class="opt">(optional)</span></label>
+        <select id="e-heard" name="heardAbout">
+          <option value="">Choose one</option>
+          <option value="another_coach">Another coach</option>
+          <option value="my_club">My club</option>
+          <option value="league_or_association">A league or association</option>
+          <option value="search">Search engine</option>
+          <option value="app_store">App Store or Google Play</option>
+          <option value="social_media">Social media</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <fieldset>
+        <legend>Does a coach at your club already use the app? <span class="opt">(optional)</span></legend>
+        <div class="choices">
+          <label><input type="radio" name="coachUses" value="yes" /> Yes</label>
+          <label><input type="radio" name="coachUses" value="no" /> No</label>
+          <label><input type="radio" name="coachUses" value="not_sure" /> Not sure</label>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="e-message">Anything else? <span class="opt">(optional)</span></label>
+        <textarea id="e-message" name="message" maxlength="1000"></textarea>
+      </div>
+      <div class="hp" aria-hidden="true">
+        <label for="e-website">Leave this empty</label>
+        <input type="text" id="e-website" name="website" tabindex="-1" autocomplete="off" />
+      </div>
+      <button type="submit" id="e-send">Send</button>
+      <p class="status" id="e-status" role="status" aria-live="polite"></p>
+      <p class="lead" style="margin:12px 0 0;font-size:0.85rem;">We use this only to reply to you and to count how clubs find us.  See our <a href="../privacy-policy.html">privacy policy</a>.</p>
+    </form>
+
     <div class="contact-block">
-      <a href="mailto:info@bworthyintelligence.com?subject=Club%20licence%20enquiry" class="email-btn">Email us about a club licence</a>
       <p class="email-text">Or write to <a href="mailto:info@bworthyintelligence.com">info@bworthyintelligence.com</a></p>
       <p class="site-url">squadmanagerpro.bworthyintelligence.com</p>
     </div>
@@ -187,5 +263,50 @@
 
   <footer>&copy; 2026 B.Worthy Intelligence Pty Ltd. All rights reserved.</footer>
 
+  <script>
+    // Get started form (#213): sent to the club-enquiry function, which saves
+    // it and emails info@.  A shared link's tag (?src=...) goes with it.
+    (function () {
+      var form = document.getElementById('enquiry');
+      if (!form) return;
+      var started = Date.now();
+      var status = document.getElementById('e-status');
+      var send = document.getElementById('e-send');
+      var src = null;
+      try { src = new URLSearchParams(window.location.search).get('src'); } catch (e) {}
+      function say(text, kind) { status.textContent = text; status.className = 'status' + (kind ? ' ' + kind : ''); }
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var v = function (n) { var el = form.elements[n]; return el ? el.value.trim() : ''; };
+        if (!v('clubName')) { say("Please enter your club's name.", 'err'); return; }
+        if (!v('contactName')) { say('Please enter your name.', 'err'); return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) { say('Please enter a valid email address.', 'err'); return; }
+        var uses = form.querySelector('input[name=coachUses]:checked');
+        var body = {
+          clubName: v('clubName'), contactName: v('contactName'), email: v('email'),
+          heardAbout: v('heardAbout') || null, coachUses: uses ? uses.value : null,
+          message: v('message') || null, website: v('website'), source: src,
+          elapsedMs: Date.now() - started
+        };
+        send.disabled = true; say('Sending...');
+        fetch('https://pdibriepuxtpfdzsranx.supabase.co/functions/v1/club-enquiry', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+        }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+          .then(function (res) {
+            if (res.ok && res.j.ok) {
+              form.reset();
+              say(res.j.already ? "Thanks, we already have your details and will be in touch." : "Thanks, we've got it and will be in touch soon.", 'ok');
+            } else {
+              send.disabled = false;
+              say(res.j.error || 'Sorry, that did not send.  Please email info@bworthyintelligence.com instead.', 'err');
+            }
+          })
+          .catch(function () {
+            send.disabled = false;
+            say('Sorry, that did not send.  Please check your connection, or email info@bworthyintelligence.com.', 'err');
+          });
+      });
+    })();
+  </script>
 </body>
 </html>
