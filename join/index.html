@@ -152,22 +152,40 @@
     const code = params.get('code');
     const APP_SCHEME = 'squadmanagerpro';
     const mainEl = document.getElementById('main-content');
+    const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.squadmanagerpro';
+
+    // The link that opens the app (onboarding test, 2 Dec 2026).  iPhones and
+    // iPads keep the app's own link, unchanged.  Many Android browsers block
+    // that link without a word, so Android gets Android's own "open this app"
+    // link instead, which every Android browser understands and which goes to
+    // Google Play when the app is not installed.
+    function appLinkFor(code, userAgent) {
+      if (/Android/i.test(userAgent || '')) {
+        return 'intent://join?code=' + encodeURIComponent(code) +
+          '#Intent;scheme=' + APP_SCHEME + ';package=com.squadmanagerpro;' +
+          'S.browser_fallback_url=' + encodeURIComponent(PLAY_URL) + ';end';
+      }
+      return APP_SCHEME + '://join?code=' + code;
+    }
+    const isAndroid = /Android/i.test(navigator.userAgent || '');
 
     if (code) {
-      const deepLink = APP_SCHEME + '://join?code=' + code;
+      const deepLink = appLinkFor(code, navigator.userAgent);
 
       mainEl.innerHTML =
         '<div class="code-box">' +
           '<div class="code-label">Your Invite Code</div>' +
-          '<div class="code-value">' + code + '</div>' +
+          '<div class="code-value" id="code-value"></div>' +
         '</div>' +
-        '<button class="open-btn" id="open-btn">Open SquadManager Pro</button>' +
+        (isAndroid
+          ? '<a class="open-btn" id="open-btn" href="' + deepLink + '">Open SquadManager Pro</a>'
+          : '<button class="open-btn" id="open-btn">Open SquadManager Pro</button>') +
         '<p id="status-msg"></p>' +
         '<p class="manual-instructions">On a computer? <a href="/app/?code=' + encodeURIComponent(code) + '">Use the web version</a> and the code is entered for you.</p>' +
         '<div class="divider">App not opening?</div>' +
         '<p class="manual-instructions">' +
           'Open <strong>SquadManager Pro</strong>, tap <strong>Enter Invite Code</strong> ' +
-          'on the home screen, and enter the code shown above.' +
+          '(on the home screen or in the <strong>&#9776;</strong> menu), and enter the code shown above.' +
         '</p>' +
         '<div class="divider">Don\'t have the app yet?</div>' +
         '<div class="store-links">' +
@@ -181,10 +199,15 @@
           '</a>' +
         '</div>';
 
+      // Shown as plain text: the code comes from the web address, so it must
+      // never be read as part of the page.
+      document.getElementById('code-value').textContent = code;
+
       document.getElementById('open-btn').addEventListener('click', function () {
         const statusEl = document.getElementById('status-msg');
         statusEl.textContent = 'Opening app…';
-        window.location.href = deepLink;
+        // Android: the tap on the link itself opens the app.
+        if (!isAndroid) window.location.href = deepLink;
         // If the app didn't open after 2.5s, show a helpful message
         setTimeout(function () {
           statusEl.textContent = 'App didn\'t open? Use the invite code above or download the app below.';
@@ -194,7 +217,7 @@
       document.getElementById('subtitle').textContent =
         'This link appears to be missing your invite code. Please check the email and try again, or enter your code manually in the app.';
       mainEl.innerHTML =
-        '<p class="no-code">If you have a code, open SquadManager Pro and tap <strong>Enter Invite Code</strong> on the home screen.</p>';
+        '<p class="no-code">If you have a code, open SquadManager Pro and tap <strong>Enter Invite Code</strong> (on the home screen or in the <strong>&#9776;</strong> menu).</p>';
     }
   </script>
 </body>
