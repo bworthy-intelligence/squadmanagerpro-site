@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SquadManager Pro for clubs</title>
-  <meta name="description" content="Your club's coaching method, in every coach's pocket. Every squad trains from the club's plans, and the club's coaching stays when volunteers move on. From $24.99 per squad per year." />
+  <meta name="description" content="Your club's coaching method, in every coach's pocket. Every squad trains from the club's plans, and the club's coaching stays when volunteers move on. From A$24.99 per squad per year." />
   <link rel="icon" type="image/png" href="../images/icon.png" />
 
   <meta property="og:type" content="website" />
@@ -55,7 +55,8 @@
     a.btn-outline:hover { background: rgba(255,255,255,0.12); }
 
     /* Why the whole club */
-    .why { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 22px; }
+    .why { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 22px; }
+    @media (max-width: 700px) { .why { grid-template-columns: 1fr; } }
     .why div { background: var(--white); border-radius: var(--radius); padding: 24px 22px; border-top: 4px solid var(--green); box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
     .why h3 { font-size: 1.05rem; font-weight: 800; color: var(--green-dark); margin-bottom: 8px; }
     .why p { font-size: 0.95rem; line-height: 1.65; color: var(--text-muted); }
@@ -158,15 +159,19 @@
       <div class="why">
         <div>
           <h3>One coach alone is fighting the tide</h3>
-          <p>A volunteer trying a new way of planning on their own soon slips back.  When every squad runs from the same club plan, the shared habit carries everyone.</p>
+          <p>A volunteer trying a new way of planning on their own soon slips back.  When every squad runs from the same club plan, the shared habit carries everyone, and training is consistent from MiniRoos to juniors.</p>
         </div>
         <div>
-          <h3>Consistent training across squads</h3>
-          <p>MiniRoos to juniors, every coach starts the week with the club's session ready, and can still adjust it for their squad.</p>
+          <h3>Players move up without starting over</h3>
+          <p>When every squad trains the club's way, a player moving teams, or up an age group each season, already knows the drills and the language.</p>
+        </div>
+        <div>
+          <h3>Keep your volunteers</h3>
+          <p>Coaches have jobs and families.  The session arrives ready, so coaching is an hour on the training night, not an evening of planning the night before.</p>
         </div>
         <div>
           <h3>Not another team app</h3>
-          <p>Spond, TeamApp and PlayHQ handle fixtures, payments and messages.  SquadManager Pro does a different job: it keeps your coaching method in use across every coach.</p>
+          <p>Team-management apps handle fixtures, payments and messages.  SquadManager Pro does a different job: it keeps your coaching method in use across every coach.</p>
         </div>
       </div>
     </div>
@@ -216,7 +221,7 @@
   <section>
     <div class="narrow">
       <h2>Simple pricing</h2>
-      <p class="lead">One squad licence a year per squad, covering the coach and an assistant.</p>
+      <p class="lead">One squad licence a year per squad, covering the coach and an assistant.  Prices in Australian dollars.</p>
       <table class="price-table">
         <thead><tr><th>Squads licensed</th><th>Per squad, per year</th></tr></thead>
         <tbody>
@@ -226,9 +231,9 @@
         </tbody>
       </table>
       <ul class="plain">
-        <li><strong>Families:</strong> add 30 per cent of the squad price for up to 30 supporter seats per squad.</li>
+        <li><strong>Families:</strong> add 30 per cent of the squad price for up to 30 supporter seats per squad, so parents can follow their child's fixtures, results and live matches.</li>
         <li><strong>Club administrator or technical director seat:</strong> $49.99 a year.</li>
-        <li>At 20 squads that is $12.50 a coach, against $29.99 going it alone.</li>
+        <li><strong>Associations and larger clubs:</strong> talk to us about a package.</li>
       </ul>
 
       <h2 style="margin-top: 40px;">Player data and child safety</h2>
@@ -238,6 +243,7 @@
         <li>Each coach's Working with Children Check and qualifications in one register, with reminders before either lapses</li>
         <li>Never sold or used for advertising.  Full details in our <a href="../privacy-policy.html">privacy policy</a></li>
       </ul>
+      <p style="margin-top: 14px;"><a href="child-safety.html">How the app lines up with the National Principles for Child Safe Organisations</a></p>
     </div>
   </section>
 
@@ -281,7 +287,7 @@
           </div>
         </fieldset>
         <div class="field">
-          <label for="e-message">Anything else? <span class="opt">(optional)</span></label>
+          <label for="e-message">Tell us more about your club: where it is, how many squads and players, and anything else <span class="opt">(optional)</span></label>
           <textarea id="e-message" name="message" maxlength="1000"></textarea>
         </div>
         <div class="hp" aria-hidden="true">

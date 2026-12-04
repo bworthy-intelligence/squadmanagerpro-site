@@ -58,11 +58,9 @@
     .hero .kick { font-size: 1rem; font-weight: 700; color: rgba(255,255,255,0.8); margin-bottom: 10px; }
     .hero h1 { font-size: clamp(2rem, 4.5vw, 3rem); color: var(--white); font-weight: 800; line-height: 1.15; margin-bottom: 18px; }
     .hero p.sub { font-size: clamp(1rem, 2vw, 1.18rem); color: rgba(255,255,255,0.92); line-height: 1.7; margin-bottom: 28px; }
-    .hero .note { margin-top: 14px; font-size: 0.92rem; color: rgba(255,255,255,0.85); }
-    .hero .note a { color: #fff; font-weight: 600; }
-    .hero video { display: block; width: 100%; max-width: 260px; margin: 0 auto; border-radius: 22px; border: 3px solid rgba(255,255,255,0.85); box-shadow: 0 14px 34px rgba(0,0,0,0.35); background: #000; cursor: pointer; }
+        .hero video { display: block; width: 100%; max-width: 270px; margin: 0 auto; border-radius: 26px; border: 4px solid #111; box-shadow: 0 14px 34px rgba(0,0,0,0.35); background: #000; cursor: pointer; }
     .hero .hint { text-align: center; font-size: 0.78rem; color: rgba(255,255,255,0.7); margin-top: 8px; }
-    @media (max-width: 760px) { .hero .inner { grid-template-columns: 1fr; gap: 32px; } .hero video { max-width: 210px; } }
+    @media (max-width: 760px) { .hero .inner { grid-template-columns: 1fr; gap: 32px; } .hero video { max-width: 220px; } }
 
     /* Three benefits */
     .benefits { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-top: 26px; }
@@ -92,7 +90,6 @@
     a.btn-solid { display: inline-block; background: var(--white); color: var(--green-dark); padding: 14px 30px; border-radius: var(--radius); text-decoration: none; font-weight: 700; }
     a.btn-solid:hover { background: var(--off-white); }
 
-    .parents { font-size: 1rem; line-height: 1.7; color: var(--text-muted); max-width: 720px; margin: 0 auto; text-align: center; }
 
     footer { background: var(--green-dark); color: rgba(255,255,255,0.7); text-align: center; padding: 24px 32px; font-size: 0.85rem; }
     footer a { color: rgba(255,255,255,0.85); text-decoration: underline; }
@@ -120,9 +117,9 @@
   <section class="hero" id="download">
     <div class="inner">
       <div>
-        <p class="kick">It's Tuesday.  Training's at five.</p>
+        <p class="kick">It's Tuesday.  Training's at 6pm.</p>
         <h1>How are you going to run it?</h1>
-        <p class="sub">Most community coaches are parents who put their hand up.  SquadManager Pro is the assistant coach in your pocket: tell it about your squad, and get tonight's session in minutes, with drills, timings and coaching points a parent can teach.</p>
+        <p class="sub">You said yes to coaching.  Now it's twelve kids, a bag of balls and an hour to fill.  SquadManager Pro builds tonight's session for your squad in minutes, with drills you can teach straight from your phone.</p>
         <div class="store-buttons">
           <a href="https://apps.apple.com/app/squadmanager-pro/id6761607447" target="_blank" rel="noopener" class="store-btn">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
@@ -133,7 +130,6 @@
             <span class="btn-text"><small>Get it on</small>Google Play</span>
           </a>
         </div>
-        <p class="note">Free to start.  Or use it on your computer at <a href="app/">squadmanagerpro.bworthyintelligence.com/app</a></p>
       </div>
       <div>
         <video autoplay muted loop playsinline preload="metadata" poster="video/poster.jpg" title="Tap for sound" onclick="this.muted = !this.muted">
@@ -165,20 +161,20 @@
 
       <div class="shots-grid">
         <figure class="shot">
-          <a class="shot-link" href="images/screenshots/recommend-focus-area-full.png"><div class="shot-frame"><img loading="lazy" src="images/screenshots/recommend-focus-area-web.png" alt="Recommended focus areas, based on recent matches and training" /></div></a>
-          <figcaption>It tells you what to train next</figcaption>
-        </figure>
-        <figure class="shot">
-          <a class="shot-link" href="images/screenshots/drill-diagram-full.png"><div class="shot-frame"><img loading="lazy" src="images/screenshots/drill-diagram-web.png" alt="A drill with a step-by-step pitch diagram and coaching points" /></div></a>
-          <figcaption>Drills a parent can teach</figcaption>
-        </figure>
-        <figure class="shot">
           <a class="shot-link" href="images/screenshots/pathway-full.png"><div class="shot-frame"><img loading="lazy" src="images/screenshots/pathway-web.png" alt="A squad's development pathway, with topics progressing through stages" /></div></a>
-          <figcaption>Know what to teach all season</figcaption>
+          <figcaption>Your season's pathway</figcaption>
+        </figure>
+        <figure class="shot">
+          <a class="shot-link" href="images/screenshots/session-plan-full.png"><div class="shot-frame"><img loading="lazy" src="images/screenshots/session-plan-web.png" alt="A session plan built for the squad, with timed activities and coaching points" /></div></a>
+          <figcaption>Tonight's session, built for your squad</figcaption>
+        </figure>
+        <figure class="shot">
+          <a class="shot-link" href="images/screenshots/live-start-full.png"><div class="shot-frame"><img loading="lazy" src="images/screenshots/live-start-web.png" alt="A live match: the score, the clock with Pause, and each player's minutes on the pitch" /></div></a>
+          <figcaption>Live match, with everyone's minutes</figcaption>
         </figure>
       </div>
 
-      <p class="free-line"><strong>Free to start, and free to keep:</strong> the drill library, your pathway and every squad feature.  Pro when you want more.  <a href="pricing.html">See pricing</a></p>
+      <p class="free-line"><strong>Free to start, and free to keep:</strong> the drill library, your pathway and every squad feature.  A Coach subscription when you want more.  <a href="pricing.html">See pricing</a></p>
     </div>
   </section>
 
@@ -193,12 +189,6 @@
     </div>
   </section>
 
-  <!-- PARENTS, one line -->
-  <section>
-    <div class="inner">
-      <p class="parents"><strong>Parents and supporters:</strong> follow your child's fixtures, results and season, with your first live matches free to watch as they happen.</p>
-    </div>
-  </section>
 
   <footer>
     <div class="footer-links">
