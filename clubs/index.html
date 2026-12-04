@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SquadManager Pro for clubs</title>
-  <meta name="description" content="One licence, every coach equipped, and your club's coaching methodology retained when volunteers move on. From $24.99 per squad per year, covering the coach and an assistant." />
+  <meta name="description" content="Your club's coaching method, in every coach's pocket. Every squad trains from the club's plans, and the club's coaching stays when volunteers move on. From $24.99 per squad per year." />
   <link rel="icon" type="image/png" href="../images/icon.png" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="SquadManager Pro for clubs" />
-  <meta property="og:description" content="One licence, every coach equipped, and your club's coaching methodology retained when volunteers move on." />
+  <meta property="og:description" content="Your club's coaching method, in every coach's pocket. Every squad trains from the club's plans, and the club's coaching stays when volunteers move on." />
   <meta property="og:image" content="https://squadmanagerpro.bworthyintelligence.com/images/social-card.png" />
   <meta property="og:url" content="https://squadmanagerpro.bworthyintelligence.com/clubs/" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -17,69 +17,82 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --green:      #2E7D32;
-      --green-dark: #1B5E20;
-      --green-light:#4CAF50;
-      --white:      #ffffff;
-      --off-white:  #f5f7f5;
-      --text:       #1a1a1a;
-      --text-muted: #555;
-      --radius:     10px;
+      --green: #2E7D32; --green-dark: #1B5E20; --green-light: #4CAF50;
+      --white: #ffffff; --off-white: #f5f7f5; --text: #1a1a1a; --text-muted: #555; --radius: 10px;
     }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: var(--text);
-      background: var(--white);
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--text); background: var(--white); }
+
+    nav { position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; padding: 12px 32px; background: var(--green-dark); box-shadow: 0 2px 8px rgba(0,0,0,0.25); }
+    .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-brand img { width: 36px; height: 36px; border-radius: 8px; }
+    .nav-brand span { font-size: 1.05rem; font-weight: 700; color: var(--white); white-space: nowrap; }
+    .nav-links { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    nav a.nav-link { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.9rem; font-weight: 500; padding: 6px 12px; border-radius: 6px; white-space: nowrap; }
+    nav a.nav-link:hover { color: var(--white); background: rgba(255,255,255,0.12); }
+    @media (max-width: 620px) {
+      nav { padding: 10px 16px; justify-content: center; gap: 0; }
+      .nav-brand { width: 100%; justify-content: center; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.15); margin-bottom: 6px; }
+      .nav-links { width: 100%; justify-content: center; gap: 2px; }
+      nav a.nav-link { font-size: 0.82rem; padding: 5px 10px; }
     }
 
-    .topbar {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 32px; background: var(--green-dark);
-    }
-    .topbar .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-    .topbar .brand img { width: 32px; height: 32px; border-radius: 7px; }
-    .topbar .brand span { font-size: 1rem; font-weight: 700; color: var(--white); }
-    .topbar a.back { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.88rem; }
-    .topbar a.back:hover { color: var(--white); }
+    section { padding: 56px 32px; }
+    .inner { max-width: 1000px; margin: 0 auto; }
+    .narrow { max-width: 760px; margin: 0 auto; }
+    .band-off { background: var(--off-white); }
+    h2 { font-size: 1.55rem; font-weight: 800; margin-bottom: 14px; color: var(--green-dark); }
+    .lead { font-size: 1.03rem; line-height: 1.7; color: var(--text-muted); }
 
-    .page { max-width: 760px; margin: 0 auto; padding: 44px 28px 56px; }
+    /* Hero */
+    .hero { background: linear-gradient(165deg, var(--green-dark) 0%, var(--green) 70%); padding: 64px 32px; }
+    .hero .kick { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: rgba(255,255,255,0.8); margin-bottom: 12px; }
+    .hero h1 { font-size: clamp(2rem, 4.5vw, 2.9rem); color: var(--white); font-weight: 800; line-height: 1.15; margin-bottom: 18px; max-width: 760px; }
+    .hero p.sub { font-size: clamp(1rem, 2vw, 1.15rem); color: rgba(255,255,255,0.92); line-height: 1.7; max-width: 720px; margin-bottom: 26px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    a.btn-solid { display: inline-block; background: var(--white); color: var(--green-dark); padding: 14px 30px; border-radius: var(--radius); text-decoration: none; font-weight: 700; }
+    a.btn-solid:hover { background: var(--off-white); }
+    a.btn-outline { display: inline-block; border: 2px solid rgba(255,255,255,0.8); color: var(--white); padding: 12px 26px; border-radius: var(--radius); text-decoration: none; font-weight: 700; font-size: 0.95rem; }
+    a.btn-outline:hover { background: rgba(255,255,255,0.12); }
 
-    header.doc h1 { font-size: 1.9rem; font-weight: 800; color: var(--green-dark); margin-bottom: 10px; }
-    header.doc p.intro { font-size: 1.05rem; line-height: 1.7; color: var(--text-muted); }
+    /* Why the whole club */
+    .why { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 22px; }
+    .why div { background: var(--white); border-radius: var(--radius); padding: 24px 22px; border-top: 4px solid var(--green); box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+    .why h3 { font-size: 1.05rem; font-weight: 800; color: var(--green-dark); margin-bottom: 8px; }
+    .why p { font-size: 0.95rem; line-height: 1.65; color: var(--text-muted); }
 
-    .block { margin-top: 34px; padding: 26px 26px; background: var(--off-white); border-radius: var(--radius); border-left: 4px solid var(--green); }
-    .block h2 { font-size: 1.12rem; font-weight: 800; color: var(--green-dark); margin-bottom: 10px; }
-    .block p, .block li { font-size: 0.95rem; line-height: 1.7; color: var(--text); }
-    .block ul { list-style: none; margin-top: 8px; display: grid; gap: 8px; }
-    .block li { padding-left: 24px; position: relative; }
-    .block a { color: var(--green-dark); font-weight: 600; }
-    .block li::before { content: '✓'; position: absolute; left: 0; font-weight: 800; color: var(--green-light); }
+    /* See it: club area screenshots.  A short video of the club area replaces
+       this grid once recorded (#215). */
+    .see { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 26px; }
+    @media (max-width: 700px) { .see { grid-template-columns: 1fr; } }
+    .see figure { background: var(--white); border-radius: var(--radius); box-shadow: 0 4px 16px rgba(27,94,32,0.12); overflow: hidden; }
+    .see .img { background: #f3f3f3; aspect-ratio: 16 / 10; padding: 10px; overflow: hidden; border-bottom: 1px solid #e3e7e3; }
+    .see img { width: 100%; height: 100%; object-fit: contain; object-position: center top; }
+    .see figcaption { padding: 14px 18px 16px; font-size: 0.93rem; line-height: 1.55; color: var(--text-muted); }
+    .see figcaption strong { display: block; color: var(--green-dark); font-size: 1rem; margin-bottom: 2px; }
+    .see-note { margin-top: 14px; font-size: 0.82rem; color: var(--text-muted); text-align: center; }
 
-    .price-line { margin-top: 12px; font-size: 1.15rem; font-weight: 800; color: var(--green-dark); }
-    .price-note { font-size: 0.92rem; color: var(--text-muted); margin-top: 4px; }
-    .price-table { width: 100%; max-width: 420px; border-collapse: collapse; margin: 14px 0 10px; font-size: 0.95rem; }
-    .price-table th, .price-table td { text-align: left; padding: 7px 10px; border-bottom: 1px solid #d9ded9; }
-    .price-table th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.4px; color: var(--text-muted); font-weight: 700; }
+    /* How it works */
+    .steps { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px; margin-top: 22px; counter-reset: step; }
+    .steps li { counter-increment: step; background: var(--off-white); border-radius: var(--radius); padding: 22px 20px; font-size: 0.95rem; line-height: 1.6; color: var(--text-muted); }
+    .steps li::before { content: counter(step); display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--green); color: var(--white); font-weight: 800; margin-bottom: 10px; }
+    .steps strong { display: block; color: var(--green-dark); font-size: 1rem; margin-bottom: 4px; }
+    .promise { margin-top: 24px; padding: 18px 22px; border-left: 4px solid var(--green); background: var(--off-white); border-radius: var(--radius); font-size: 1rem; line-height: 1.6; }
+
+    /* Pricing */
+    .price-table { width: 100%; max-width: 440px; border-collapse: collapse; margin: 14px 0 10px; font-size: 0.97rem; }
+    .price-table th, .price-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #d9ded9; }
+    .price-table th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.4px; color: var(--text-muted); }
     .price-table td:last-child, .price-table th:last-child { text-align: right; white-space: nowrap; }
-    .price-lines { list-style: none; margin-top: 8px; display: grid; gap: 6px; }
-    .price-lines li { padding-left: 0; font-size: 0.95rem; line-height: 1.6; }
-    .price-lines li::before { content: none; }
-
-    .contact-block { margin-top: 38px; text-align: center; }
-    .contact-block a.email-btn {
-      display: inline-block; background: var(--green); color: var(--white);
-      padding: 13px 30px; border-radius: var(--radius); text-decoration: none;
-      font-weight: 700; font-size: 0.98rem;
-    }
-    .contact-block a.email-btn:hover { background: var(--green-dark); }
-    .contact-block .email-text { margin-top: 12px; font-size: 0.92rem; color: var(--text-muted); }
-    .contact-block .email-text a { color: var(--green-dark); font-weight: 600; }
-    .contact-block .site-url { margin-top: 6px; font-size: 0.88rem; color: var(--text-muted); }
-
+    ul.plain { list-style: none; display: grid; gap: 6px; margin-top: 6px; }
+    ul.plain li { font-size: 0.97rem; line-height: 1.6; }
+    ul.ticks { list-style: none; display: grid; gap: 8px; margin-top: 10px; }
+    ul.ticks li { padding-left: 24px; position: relative; font-size: 0.97rem; line-height: 1.6; }
+    ul.ticks li::before { content: '✓'; position: absolute; left: 0; font-weight: 800; color: var(--green-light); }
+    .narrow a { color: var(--green-dark); font-weight: 600; }
 
     /* Get started form (#213) */
-    .enquiry { margin-top: 38px; padding: 26px; border: 2px solid var(--green); border-radius: var(--radius); }
-    .enquiry h2 { font-size: 1.25rem; font-weight: 800; color: var(--green-dark); margin-bottom: 6px; }
+    .enquiry { padding: 26px; border: 2px solid var(--green); border-radius: var(--radius); background: var(--white); }
+    .enquiry h2 { font-size: 1.35rem; margin-bottom: 6px; }
     .enquiry p.lead { font-size: 0.95rem; line-height: 1.6; color: var(--text-muted); margin-bottom: 18px; }
     .enquiry label, .enquiry legend { display: block; font-size: 0.9rem; font-weight: 700; color: var(--text); margin-bottom: 6px; }
     .enquiry .opt { font-weight: 400; color: var(--text-muted); }
@@ -94,90 +107,116 @@
     .enquiry .choices label { display: inline-flex; align-items: center; gap: 6px; font-weight: 400; margin: 0; }
     .enquiry a { color: var(--green-dark); font-weight: 600; }
     .enquiry .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-    .enquiry button {
-      background: var(--green); color: var(--white); border: none; border-radius: 8px; font: inherit; font-weight: 700; font-size: 1rem; padding: 12px 26px; cursor: pointer;
-    }
+    .enquiry button { background: var(--green); color: var(--white); border: none; border-radius: 8px; font: inherit; font-weight: 700; font-size: 1rem; padding: 12px 26px; cursor: pointer; }
     .enquiry button:hover { background: var(--green-dark); }
     .enquiry button:disabled { opacity: 0.6; cursor: default; }
     .enquiry .status { margin-top: 12px; font-size: 0.95rem; line-height: 1.5; min-height: 1.2em; }
     .enquiry .status.ok { color: var(--green-dark); font-weight: 700; }
     .enquiry .status.err { color: #b3261e; }
-    @media (max-width: 600px) { .enquiry { padding: 18px 16px; } }
+    .after-form { margin-top: 16px; text-align: center; font-size: 0.92rem; color: var(--text-muted); }
+    .after-form a { color: var(--green-dark); font-weight: 600; }
 
-    .print-hint { text-align: center; margin-top: 30px; font-size: 0.82rem; color: var(--text-muted); }
-
-    footer { text-align: center; padding: 20px; font-size: 0.8rem; color: var(--text-muted); }
-
-    /* Print: clean black-on-white one-pager that PDFs from the browser */
-    @media print {
-      .topbar, .print-hint, footer { display: none; }
-      .page { padding: 0; max-width: none; }
-      .block { background: none; border: 1px solid #ccc; border-left: 4px solid #2E7D32; break-inside: avoid; }
-      .contact-block a.email-btn, .enquiry { display: none; }
-      .contact-block .email-text { font-size: 1rem; }
-      body { color: #000; font-size: 9.5pt; }
-      @page { size: A4; margin: 10mm 12mm; }
-      header.doc h1 { font-size: 15pt; margin-bottom: 3px; }
-      header.doc p.intro { font-size: 9.5pt; line-height: 1.35; }
-      .block { margin-top: 7px; padding: 7px 11px; }
-      .block h2 { font-size: 10.5pt; margin-bottom: 3px; }
-      .block p, .block li { font-size: 9pt; line-height: 1.35; }
-      .block ul { gap: 1px; margin-top: 2px; }
-      .block li { padding-left: 16px; }
-      .price-line { font-size: 9.5pt; margin-top: 3px; }
-      .price-table { margin: 4px 0 3px; font-size: 9pt; }
-      .price-table th, .price-table td { padding: 1px 8px; }
-      .price-table th { font-size: 7.5pt; }
-      .price-lines { gap: 1px; margin-top: 2px; }
-      .contact-block { margin-top: 6px; }
-      .contact-block .email-text { font-size: 9pt; margin-top: 2px; }
-      .contact-block .site-url { margin-top: 1px; font-size: 8pt; }
-    }
+    footer { background: var(--green-dark); color: rgba(255,255,255,0.7); text-align: center; padding: 24px 32px; font-size: 0.85rem; }
+    footer a { color: rgba(255,255,255,0.85); text-decoration: underline; }
+    footer .footer-links { margin-bottom: 8px; }
+    footer .footer-links a { margin: 0 12px; display: inline-block; }
+    @media (max-width: 600px) { section { padding: 42px 16px; } .hero { padding: 48px 16px; } .enquiry { padding: 18px 16px; } }
   </style>
 </head>
 <body>
 
-  <div class="topbar">
-    <a href="../" class="brand">
+  <nav>
+    <a href="../" class="nav-brand">
       <img src="../images/icon.png" alt="SquadManager Pro icon" />
       <span>SquadManager Pro</span>
     </a>
-    <a href="../" class="back">← squadmanagerpro.bworthyintelligence.com</a>
-  </div>
-
-  <div class="page">
-    <header class="doc">
-      <h1>SquadManager Pro for clubs</h1>
-      <p class="intro">For club administrators and technical directors: one licence, every coach equipped, and your club's coaching methodology retained when volunteers move on. Built for community football clubs serious about player development.</p>
-    </header>
-
-    <div class="block">
-      <h2>1. Every coach gets the full kit</h2>
-      <ul>
-        <li>Session planning three ways: pick a plan the club has curated and shared, let the AI session planner build one for the squad's age and level, or choose your own drills. A time-poor volunteer coach has a session in minutes, and the club can make its coaches' lives easier by curating and sharing plans</li>
-        <li>Pre-match talks, match reports and end-of-season reviews generated for the coach, saving time and increasing engagement</li>
-        <li>More than 100 curated drills with step-by-step diagrams a first-time coach can teach, and a session plan the coach can print or share as a PDF</li>
-        <li>Fixture import, line-ups, a sub planner that builds fair game time for you, live match recording, and live matches parents can follow from anywhere</li>
-      </ul>
+    <div class="nav-links">
+      <a href="../" class="nav-link">Home</a>
+      <a href="../pricing.html" class="nav-link">Pricing</a>
+      <a href="#get-started" class="nav-link">Get started</a>
+      <a href="../app/" class="nav-link">Sign in</a>
     </div>
+  </nav>
 
-    <div class="block">
-      <h2>2. The club keeps its IP, and sees it delivered</h2>
-      <p>Club administrators and coordinators get their own view of the club, in five tabs:</p>
-      <ul>
-        <li><strong>Overview:</strong> what needs the club's attention this week, and what actually ran across every squad: sessions, match reports, coach notes and drill feedback</li>
-        <li><strong>Squads:</strong> every squad, who coaches it and what it has run this season. Squads roll into the new season with their history staying with the squad, even as volunteer coaches come and go</li>
-        <li><strong>Coaching:</strong> the club's playing philosophy and values, which also inform the app's coaching assistant tools; training plans pushed to any squad or the whole club, with delivery and drill feedback visible per plan; and position profiles where the club layers its own coaching points as players move through their development</li>
-        <li><strong>People:</strong> every coach and admin in one list, with their Working with Children Check and coaching qualifications, and reminders before either lapses</li>
-        <li><strong>Admin:</strong> assigning licence seats, rolling from one season to the next, and assessing the club's overall status, with a report the committee can read as a PDF</li>
-      </ul>
-      <p>Age-range coordinators filter for their age cohorts, so the MiniRoos coordinator's view shows only MiniRoos squads. When coaches change, the methodology and the record stay with the club.</p>
-      <p>Coaches can also see which positions and combinations actually work for their squad, measured honestly against their own team's level rather than a flattering scoreline.</p>
+  <!-- HERO: the club's outcome -->
+  <section class="hero">
+    <div class="inner">
+      <p class="kick">For clubs</p>
+      <h1>Your club's coaching method, in every coach's pocket</h1>
+      <p class="sub">Every squad trains from the club's plans, coordinators see what was delivered, and the club's coaching stays when volunteers move on.</p>
+      <div class="cta-row">
+        <a href="#get-started" class="btn-solid">Get started</a>
+        <a href="one-pager.html" class="btn-outline">The one-page summary for your committee</a>
+      </div>
     </div>
+  </section>
 
-    <div class="block">
-      <h2>3. Simple pricing</h2>
-      <p class="price-line">One squad licence a year per squad, two coach seats included</p>
+  <!-- WHY THE WHOLE CLUB -->
+  <section class="band-off">
+    <div class="inner">
+      <h2>Change the whole club, not one coach at a time</h2>
+      <div class="why">
+        <div>
+          <h3>One coach alone is fighting the tide</h3>
+          <p>A volunteer trying a new way of planning on their own soon slips back.  When every squad runs from the same club plan, the shared habit carries everyone.</p>
+        </div>
+        <div>
+          <h3>Consistent training across squads</h3>
+          <p>MiniRoos to juniors, every coach starts the week with the club's session ready, and can still adjust it for their squad.</p>
+        </div>
+        <div>
+          <h3>Not another team app</h3>
+          <p>Spond, TeamApp and PlayHQ handle fixtures, payments and messages.  SquadManager Pro does a different job: it keeps your coaching method in use across every coach.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEE IT -->
+  <section>
+    <div class="inner">
+      <h2>See it</h2>
+      <div class="see">
+        <figure>
+          <div class="img"><img loading="lazy" src="../images/clubs/club-area.png" alt="The club area's Overview: what needs attention, and what ran across every squad this week" /></div>
+          <figcaption><strong>The whole club at a glance</strong>What needs attention, and what ran across every squad this week.</figcaption>
+        </figure>
+        <figure>
+          <div class="img"><img loading="lazy" src="../images/clubs/schedule-plans.png" alt="Scheduling four club plans onto two MiniRoos squads for pre-season" /></div>
+          <figcaption><strong>Schedule plans onto every squad</strong>Pick the plans, in order, and the squads.  Each lands on the squad's next session.</figcaption>
+        </figure>
+        <figure>
+          <div class="img"><img loading="lazy" src="../images/clubs/plan-club-banner.png" alt="A coach's session showing the club plan, with its drills and timings" /></div>
+          <figcaption><strong>Ready on the coach's phone</strong>The club's session, with drills, timings and diagrams.  The coach can adjust it, and the club sees that they did.</figcaption>
+        </figure>
+        <figure>
+          <div class="img"><img loading="lazy" src="../images/clubs/delivery.png" alt="A plan's Delivery: sessions, attendance and drill feedback from each squad" /></div>
+          <figcaption><strong>See it delivered</strong>Sessions run, attendance, and drill feedback from the coaches who ran each plan.</figcaption>
+        </figure>
+      </div>
+      <p class="see-note">Screenshots from a made-up club.</p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="band-off">
+    <div class="inner">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Order</strong>Tell us how many squads, and we agree a licence for the season.</li>
+        <li><strong>Set-up</strong>We set up your squads and invite your coaches with you.  Your coordinators load the club's first plans.</li>
+        <li><strong>Coaches open the app</strong>Each coach finds their squad and the club's plans already waiting.  Nothing to set up.</li>
+        <li><strong>Support</strong>Your technical staff support your coaches, and we support them: platform questions come to us through them.</li>
+      </ol>
+      <p class="promise"><strong>A first-season goal we can share:</strong> every coach in your MiniRoos running sessions from the club plan within a month of starting.</p>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section>
+    <div class="narrow">
+      <h2>Simple pricing</h2>
+      <p class="lead">One squad licence a year per squad, covering the coach and an assistant.</p>
       <table class="price-table">
         <thead><tr><th>Squads licensed</th><th>Per squad, per year</th></tr></thead>
         <tbody>
@@ -186,82 +225,87 @@
           <tr><td>20 or more</td><td>$24.99</td></tr>
         </tbody>
       </table>
-      <ul class="price-lines">
-        <li>Two coach seats per squad, for the coach and an assistant: at 20 squads that is $12.50 a coach, against $29.99 going it alone.</li>
-        <li>Families: add 30 per cent of the squad price for up to 30 supporter seats per squad.</li>
-        <li>Club administrator or technical director seat: $49.99 a year.</li>
+      <ul class="plain">
+        <li><strong>Families:</strong> add 30 per cent of the squad price for up to 30 supporter seats per squad.</li>
+        <li><strong>Club administrator or technical director seat:</strong> $49.99 a year.</li>
+        <li>At 20 squads that is $12.50 a coach, against $29.99 going it alone.</li>
+      </ul>
+
+      <h2 style="margin-top: 40px;">Player data and child safety</h2>
+      <ul class="ticks">
+        <li>Players have no accounts, are never shown a ranking, and there is no messaging to children</li>
+        <li>A parent follows their own child only after the coach approves them</li>
+        <li>Each coach's Working with Children Check and qualifications in one register, with reminders before either lapses</li>
+        <li>Never sold or used for advertising.  Full details in our <a href="../privacy-policy.html">privacy policy</a></li>
       </ul>
     </div>
+  </section>
 
-    <div class="block">
-      <h2>4. Player data and child safety</h2>
-      <ul>
-        <li>Players have no accounts and are never shown a ranking</li>
-        <li>A parent follows their own child only after the coach approves them, and sees nothing about anyone else's child</li>
-        <li>Ratings and coach notes are for coaches unless the coach chooses to open them, and there is no messaging to children</li>
-        <li>The club records each junior coach's Working with Children Check and coaching qualifications, with reminders before either lapses</li>
-        <li>Data sits in a private database with access controlled row by row, never sold or used for advertising. Full details in our <a href="../privacy-policy.html">privacy policy</a></li>
-      </ul>
-    </div>
-
-    <form class="enquiry" id="enquiry" novalidate>
-      <h2>Get started</h2>
-      <p class="lead">Tell us about your club and we'll be in touch, usually within a couple of days.</p>
-      <div class="field">
-        <label for="e-club">Club name</label>
-        <input type="text" id="e-club" name="clubName" maxlength="120" autocomplete="organization" required />
-      </div>
-      <div class="field">
-        <label for="e-name">Your name</label>
-        <input type="text" id="e-name" name="contactName" maxlength="80" autocomplete="name" required />
-      </div>
-      <div class="field">
-        <label for="e-email">Email</label>
-        <input type="email" id="e-email" name="email" maxlength="200" autocomplete="email" required />
-      </div>
-      <div class="field">
-        <label for="e-heard">How did you hear about SquadManager Pro? <span class="opt">(optional)</span></label>
-        <select id="e-heard" name="heardAbout">
-          <option value="">Choose one</option>
-          <option value="another_coach">Another coach</option>
-          <option value="my_club">My club</option>
-          <option value="league_or_association">A league or association</option>
-          <option value="search">Search engine</option>
-          <option value="app_store">App Store or Google Play</option>
-          <option value="social_media">Social media</option>
-          <option value="other">Other</option>
-        </select>
-      </div>
-      <fieldset>
-        <legend>Does a coach at your club already use the app? <span class="opt">(optional)</span></legend>
-        <div class="choices">
-          <label><input type="radio" name="coachUses" value="yes" /> Yes</label>
-          <label><input type="radio" name="coachUses" value="no" /> No</label>
-          <label><input type="radio" name="coachUses" value="not_sure" /> Not sure</label>
+  <!-- GET STARTED -->
+  <section class="band-off" id="get-started">
+    <div class="narrow">
+      <form class="enquiry" id="enquiry" novalidate>
+        <h2>Get started</h2>
+        <p class="lead">Tell us about your club and we'll be in touch, usually within a couple of days.</p>
+        <div class="field">
+          <label for="e-club">Club name</label>
+          <input type="text" id="e-club" name="clubName" maxlength="120" autocomplete="organization" required />
         </div>
-      </fieldset>
-      <div class="field">
-        <label for="e-message">Anything else? <span class="opt">(optional)</span></label>
-        <textarea id="e-message" name="message" maxlength="1000"></textarea>
-      </div>
-      <div class="hp" aria-hidden="true">
-        <label for="e-website">Leave this empty</label>
-        <input type="text" id="e-website" name="website" tabindex="-1" autocomplete="off" />
-      </div>
-      <button type="submit" id="e-send">Send</button>
-      <p class="status" id="e-status" role="status" aria-live="polite"></p>
-      <p class="lead" style="margin:12px 0 0;font-size:0.85rem;">We use this only to reply to you and to track how clubs find us.  See our <a href="../privacy-policy.html">privacy policy</a>.</p>
-    </form>
-
-    <div class="contact-block">
-      <p class="email-text">Or write to <a href="mailto:info@bworthyintelligence.com">info@bworthyintelligence.com</a></p>
-      <p class="site-url">squadmanagerpro.bworthyintelligence.com</p>
+        <div class="field">
+          <label for="e-name">Your name</label>
+          <input type="text" id="e-name" name="contactName" maxlength="80" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="e-email">Email</label>
+          <input type="email" id="e-email" name="email" maxlength="200" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="e-heard">How did you hear about SquadManager Pro? <span class="opt">(optional)</span></label>
+          <select id="e-heard" name="heardAbout">
+            <option value="">Choose one</option>
+            <option value="another_coach">Another coach</option>
+            <option value="my_club">My club</option>
+            <option value="league_or_association">A league or association</option>
+            <option value="search">Search engine</option>
+            <option value="app_store">App Store or Google Play</option>
+            <option value="social_media">Social media</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <fieldset>
+          <legend>Does a coach at your club already use the app? <span class="opt">(optional)</span></legend>
+          <div class="choices">
+            <label><input type="radio" name="coachUses" value="yes" /> Yes</label>
+            <label><input type="radio" name="coachUses" value="no" /> No</label>
+            <label><input type="radio" name="coachUses" value="not_sure" /> Not sure</label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="e-message">Anything else? <span class="opt">(optional)</span></label>
+          <textarea id="e-message" name="message" maxlength="1000"></textarea>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="e-website">Leave this empty</label>
+          <input type="text" id="e-website" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+        <button type="submit" id="e-send">Send</button>
+        <p class="status" id="e-status" role="status" aria-live="polite"></p>
+        <p class="lead" style="margin:12px 0 0;font-size:0.85rem;">We use this only to reply to you and to track how clubs find us.  See our <a href="../privacy-policy.html">privacy policy</a>.</p>
+      </form>
+      <p class="after-form">Or write to <a href="mailto:info@bworthyintelligence.com">info@bworthyintelligence.com</a>.  Committee member?  <a href="one-pager.html">The one-page summary</a> prints on a single sheet.</p>
     </div>
+  </section>
 
-    <p class="print-hint">Committee member? Print or save this page as a PDF and pass it on.</p>
-  </div>
-
-  <footer>&copy; 2026 B.Worthy Intelligence Pty Ltd. All rights reserved.</footer>
+  <footer>
+    <div class="footer-links">
+      <a href="../">Home</a>
+      <a href="../pricing.html">Pricing</a>
+      <a href="../privacy-policy.html">Privacy Policy</a>
+      <a href="../terms-of-service.html">Terms of Service</a>
+      <a href="mailto:info@bworthyintelligence.com">Contact</a>
+    </div>
+    &copy; 2026 B.Worthy Intelligence Pty Ltd. All rights reserved.
+  </footer>
 
   <script>
     // Get started form (#213): sent to the club-enquiry function, which saves

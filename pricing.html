@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing | SquadManager Pro</title>
+  <meta name="description" content="SquadManager Pro is free to start and free to keep. Pro when you want more, and club licences from $24.99 per squad per year." />
+  <link rel="icon" type="image/png" href="images/icon.png" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --green: #2E7D32; --green-dark: #1B5E20; --green-light: #4CAF50;
+      --white: #ffffff; --off-white: #f5f7f5; --text: #1a1a1a; --text-muted: #555; --radius: 10px;
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--text); background: var(--white); }
+    nav { position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; padding: 12px 32px; background: var(--green-dark); box-shadow: 0 2px 8px rgba(0,0,0,0.25); }
+    .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-brand img { width: 36px; height: 36px; border-radius: 8px; }
+    .nav-brand span { font-size: 1.05rem; font-weight: 700; color: var(--white); white-space: nowrap; }
+    .nav-links { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    nav a.nav-link { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.9rem; font-weight: 500; padding: 6px 12px; border-radius: 6px; white-space: nowrap; }
+    nav a.nav-link:hover { color: var(--white); background: rgba(255,255,255,0.12); }
+    @media (max-width: 620px) {
+      nav { padding: 10px 16px; justify-content: center; gap: 0; }
+      .nav-brand { width: 100%; justify-content: center; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.15); margin-bottom: 6px; }
+      .nav-links { width: 100%; justify-content: center; gap: 2px; }
+      nav a.nav-link { font-size: 0.82rem; padding: 5px 10px; }
+    }
+    .page-header { background: var(--green); padding: 48px 32px 40px; text-align: center; }
+    .page-header h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--white); font-weight: 800; margin-bottom: 8px; }
+    .page-header p { color: rgba(255,255,255,0.88); font-size: 1rem; }
+    section { padding: 48px 32px; }
+    .inner { max-width: 1000px; margin: 0 auto; }
+    .band-off { background: var(--off-white); }
+    h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 12px; color: var(--green-dark); }
+    .lead { font-size: 1rem; line-height: 1.7; color: var(--text-muted); max-width: 760px; }
+    .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 24px; }
+    .tier { background: var(--white); border-radius: var(--radius); padding: 30px 26px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+    .tier.pro { border: 2px solid var(--green); }
+    .tier h3 { font-size: 1.15rem; font-weight: 800; color: var(--green-dark); margin-bottom: 4px; }
+    .tier .tier-tag { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px; }
+    .tier ul { list-style: none; display: grid; gap: 10px; }
+    .tier li { padding-left: 26px; position: relative; font-size: 0.93rem; line-height: 1.55; }
+    .tier li::before { content: '✓'; position: absolute; left: 0; font-weight: 800; color: var(--green-light); }
+    .note { margin-top: 18px; font-size: 0.88rem; color: var(--text-muted); text-align: center; }
+    .price-table { width: 100%; max-width: 440px; border-collapse: collapse; margin: 16px 0 12px; font-size: 0.97rem; }
+    .price-table th, .price-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #d9ded9; }
+    .price-table th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.4px; color: var(--text-muted); }
+    .price-table td:last-child, .price-table th:last-child { text-align: right; white-space: nowrap; }
+    ul.plain { list-style: none; display: grid; gap: 6px; margin-top: 6px; }
+    ul.plain li { font-size: 0.97rem; line-height: 1.6; }
+    a.btn { display: inline-block; margin-top: 18px; background: var(--green); color: var(--white); padding: 13px 28px; border-radius: var(--radius); text-decoration: none; font-weight: 700; }
+    a.btn:hover { background: var(--green-dark); }
+    footer { background: var(--green-dark); color: rgba(255,255,255,0.7); text-align: center; padding: 24px 32px; font-size: 0.85rem; }
+    footer a { color: rgba(255,255,255,0.85); text-decoration: underline; }
+    footer .footer-links { margin-bottom: 8px; }
+    footer .footer-links a { margin: 0 12px; display: inline-block; }
+    @media (max-width: 600px) { section { padding: 36px 16px; } .page-header { padding: 32px 16px 28px; } }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-brand">
+      <img src="images/icon.png" alt="SquadManager Pro icon" />
+      <span>SquadManager Pro</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html#download" class="nav-link">Download</a>
+      <a href="pricing.html" class="nav-link">Pricing</a>
+      <a href="clubs/" class="nav-link">For Clubs</a>
+      <a href="app/" class="nav-link">Sign in</a>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <h1>Pricing</h1>
+    <p>Free gets you coaching.  Pro makes it yours.</p>
+  </div>
+
+  <!-- COACHES: FREE AND PRO -->
+  <section>
+    <div class="inner">
+      <h2>For coaches</h2>
+      <p class="lead">The free app is a complete coaching kit for a real season, not a trial.  Pro is the assistant coach there every week, helping you plan every session and prepare for every match.</p>
+      <div class="tiers">
+        <div class="tier">
+          <h3>Free</h3>
+          <p class="tier-tag">A complete coaching kit for a real season</p>
+          <ul>
+            <li>Every squad management feature, unlimited players and fixtures</li>
+            <li>The full curated library: about 100 drills with original diagrams</li>
+            <li>A ready-made season pathway and playing philosophy</li>
+            <li>Live match days to get you started, with the supporter live view</li>
+            <li>10 free AI generations to start, then a monthly taste, with a fresh 10 every new season</li>
+          </ul>
+        </div>
+        <div class="tier pro">
+          <h3>Pro</h3>
+          <p class="tier-tag">The same app, tuned to your squad</p>
+          <ul>
+            <li>Plan every session and prep every match, all season long</li>
+            <li>Record unlimited live match days</li>
+            <li>Your own playing philosophy driving your squad's development, rather than a default</li>
+            <li>Full multi-season match stats, plus which positions and combinations work for your squad</li>
+            <li>A pathway that updates itself: the AI reads your session and match notes and suggests each topic's progress</li>
+            <li>A presentation night speech kit: the story of your season and a paragraph for every player</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">Pro prices are shown in the app.</p>
+    </div>
+  </section>
+
+  <!-- PARENTS -->
+  <section class="band-off">
+    <div class="inner">
+      <h2>For parents and supporters</h2>
+      <p class="lead">Following your child's squad is free: fixtures, results and their season.  Your first two live matches are free to watch as they happen; after that, live matches come with a Supporter subscription, unless your club's licence covers families.</p>
+    </div>
+  </section>
+
+  <!-- CLUBS -->
+  <section>
+    <div class="inner">
+      <h2>For clubs</h2>
+      <p class="lead">One squad licence a year per squad, covering the coach and an assistant.</p>
+      <table class="price-table">
+        <thead><tr><th>Squads licensed</th><th>Per squad, per year</th></tr></thead>
+        <tbody>
+          <tr><td>Fewer than 10</td><td>$29.99</td></tr>
+          <tr><td>10 to 19</td><td>$27.99</td></tr>
+          <tr><td>20 or more</td><td>$24.99</td></tr>
+        </tbody>
+      </table>
+      <ul class="plain">
+        <li><strong>Families:</strong> add 30 per cent of the squad price for up to 30 supporter seats per squad.</li>
+        <li><strong>Club administrator or technical director seat:</strong> $49.99 a year.</li>
+        <li>At 20 squads that is $12.50 a coach, against $29.99 going it alone.</li>
+      </ul>
+      <a href="clubs/" class="btn">SquadManager Pro for clubs</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="clubs/">For Clubs</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms-of-service.html">Terms of Service</a>
+      <a href="mailto:info@bworthyintelligence.com">Contact</a>
+    </div>
+    &copy; 2026 B.Worthy Intelligence Pty Ltd. All rights reserved.
+  </footer>
+
+</body>
+</html>

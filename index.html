@@ -3,68 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SquadManager Pro: Professional coaching for community football volunteers</title>
-  <meta name="description" content="The assistant coach in your pocket. Professional-grade session planning, development pathways and match day tools for community football volunteers, at a fraction of the price. Free to start." />
+  <title>SquadManager Pro: the assistant coach in your pocket</title>
+  <meta name="description" content="It's Tuesday. How are you going to run training? SquadManager Pro builds your session in minutes, with drills a parent can teach. Free to start." />
   <link rel="icon" type="image/png" href="images/icon.png" />
 
   <!-- Open Graph / social cards -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="SquadManager Pro: Professional coaching for community football volunteers" />
-  <meta property="og:description" content="The assistant coach in your pocket. Session planning, development pathways and match day tools for community clubs. Free to start." />
+  <meta property="og:title" content="SquadManager Pro: the assistant coach in your pocket" />
+  <meta property="og:description" content="It's Tuesday. How are you going to run training? Session plans in minutes, with drills a parent can teach. Free to start." />
   <meta property="og:image" content="https://squadmanagerpro.bworthyintelligence.com/images/social-card.png" />
   <meta property="og:url" content="https://squadmanagerpro.bworthyintelligence.com/" />
   <meta name="twitter:card" content="summary_large_image" />
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     :root {
-      --green:      #2E7D32;
-      --green-dark: #1B5E20;
-      --green-light:#4CAF50;
-      --white:      #ffffff;
-      --off-white:  #f5f7f5;
-      --text:       #1a1a1a;
-      --text-muted: #555;
-      --radius:     10px;
+      --green: #2E7D32; --green-dark: #1B5E20; --green-light: #4CAF50;
+      --white: #ffffff; --off-white: #f5f7f5; --text: #1a1a1a; --text-muted: #555; --radius: 10px;
     }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--text); background: var(--white); }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: var(--text);
-      background: var(--white);
-    }
-
-    /* ── NAV ── */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 12px 32px;
-      background: var(--green-dark);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
-    }
+    nav { position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; padding: 12px 32px; background: var(--green-dark); box-shadow: 0 2px 8px rgba(0,0,0,0.25); }
     .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
     .nav-brand img { width: 36px; height: 36px; border-radius: 8px; }
     .nav-brand span { font-size: 1.05rem; font-weight: 700; color: var(--white); letter-spacing: 0.3px; white-space: nowrap; }
     .nav-links { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
-    nav a.nav-link {
-      color: rgba(255,255,255,0.85);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-      padding: 6px 12px;
-      border-radius: 6px;
-      transition: background 0.2s, color 0.2s;
-      white-space: nowrap;
-    }
+    nav a.nav-link { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.9rem; font-weight: 500; padding: 6px 12px; border-radius: 6px; white-space: nowrap; }
     nav a.nav-link:hover { color: var(--white); background: rgba(255,255,255,0.12); }
-
     @media (max-width: 620px) {
       nav { padding: 10px 16px; justify-content: center; gap: 0; }
       .nav-brand { width: 100%; justify-content: center; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.15); margin-bottom: 6px; }
@@ -72,173 +37,72 @@
       nav a.nav-link { font-size: 0.82rem; padding: 5px 10px; }
     }
 
-    /* ── SHARED ── */
     section { padding: 56px 32px; }
     .inner { max-width: 1000px; margin: 0 auto; }
+    .band-off { background: var(--off-white); }
     .band-green { background: var(--green); color: var(--white); }
-    .band-dark  { background: var(--green-dark); color: var(--white); }
-    .band-off   { background: var(--off-white); }
     h2 { font-size: 1.6rem; font-weight: 800; margin-bottom: 14px; color: var(--green-dark); }
-    .band-green h2, .band-dark h2 { color: var(--white); }
-    .lead { font-size: 1.02rem; line-height: 1.7; color: var(--text-muted); max-width: 720px; }
-    .band-green .lead, .band-dark .lead { color: rgba(255,255,255,0.92); }
-
-    /* Persona kicker: uppercase label with a rule, so each audience knows
-       instantly which section is speaking to them. */
-    .kicker { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
-    .kicker span {
-      font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px;
-      color: var(--green-dark); white-space: nowrap;
-    }
-    .kicker::after { content: ''; flex: 1; height: 2px; background: var(--green-light); opacity: 0.4; border-radius: 2px; }
-    .band-green .kicker span, .band-dark .kicker span { color: rgba(255,255,255,0.85); }
-    .band-green .kicker::after, .band-dark .kicker::after { background: rgba(255,255,255,0.4); }
+    .band-green h2 { color: var(--white); }
+    .center { text-align: center; }
 
     .store-buttons { display: flex; flex-wrap: wrap; gap: 16px; }
     .store-buttons.centered { justify-content: center; }
-    .store-btn {
-      display: flex; align-items: center; gap: 12px;
-      padding: 13px 26px;
-      border-radius: var(--radius);
-      border: 2px solid #222;
-      background: #111; color: #fff;
-      text-decoration: none; font-weight: 600; font-size: 1rem;
-      min-width: 210px;
-      transition: background 0.2s, border-color 0.2s;
-    }
+    .store-btn { display: flex; align-items: center; gap: 12px; padding: 13px 26px; border-radius: var(--radius); border: 2px solid #222; background: #111; color: #fff; text-decoration: none; font-weight: 600; font-size: 1rem; min-width: 210px; }
     .store-btn:hover { background: #333; border-color: #444; }
-    .store-btn svg { flex-shrink: 0; }
     .store-btn .btn-text { text-align: left; line-height: 1.2; }
     .store-btn .btn-text small { display: block; font-size: 0.7rem; font-weight: 400; color: rgba(255,255,255,0.7); }
 
-    .email-inline { font-size: 0.92rem; margin-top: 14px; }
-    .email-inline a { color: inherit; font-weight: 600; }
-
-    /* Phone frames: real screenshots drop into .shot-frame as <img>; until
-       then the frame carries its caption as designed placeholder content. */
-    .shot-frame {
-      aspect-ratio: 9 / 18;
-      border-radius: 22px;
-      border: 3px solid var(--green-dark);
-      background: linear-gradient(160deg, #e8f0e8 0%, #f5f7f5 55%, #dce8dc 100%);
-      display: flex; align-items: center; justify-content: center;
-      padding: 18px; text-align: center;
-      box-shadow: 0 10px 24px rgba(27,94,32,0.18);
-      overflow: hidden;
-    }
-    .shot-frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 16px; }
-    .shot-frame .placeholder-label { font-size: 0.85rem; font-weight: 700; color: var(--green-dark); opacity: 0.65; line-height: 1.5; }
-
-    /* ── HERO ── */
+    /* Hero: the Tuesday question, and the app answering it */
     .hero { background: linear-gradient(165deg, var(--green-dark) 0%, var(--green) 70%); padding: 64px 32px; }
     .hero .inner { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 48px; align-items: center; }
+    .hero .kick { font-size: 1rem; font-weight: 700; color: rgba(255,255,255,0.8); margin-bottom: 10px; }
     .hero h1 { font-size: clamp(2rem, 4.5vw, 3rem); color: var(--white); font-weight: 800; line-height: 1.15; margin-bottom: 18px; }
     .hero p.sub { font-size: clamp(1rem, 2vw, 1.18rem); color: rgba(255,255,255,0.92); line-height: 1.7; margin-bottom: 28px; }
-    .hero .free-note { margin-top: 14px; font-size: 0.9rem; color: rgba(255,255,255,0.8); }
-    .web-note { margin-top: 12px; font-size: 0.92rem; }
-    .hero .web-note { color: rgba(255,255,255,0.85); }
-    .hero .web-note a { color: #fff; font-weight: 600; }
-    .web-note.centered { text-align: center; color: var(--text-muted); }
-    .web-note.centered a { color: var(--green); font-weight: 600; }
-    .hero .shot-frame { max-width: 250px; margin: 0 auto; border-color: rgba(255,255,255,0.85); box-shadow: 0 14px 34px rgba(0,0,0,0.35); }
-    @media (max-width: 760px) {
-      .hero .inner { grid-template-columns: 1fr; gap: 32px; }
-      .hero .shot-frame { max-width: 200px; }
-    }
+    .hero .note { margin-top: 14px; font-size: 0.92rem; color: rgba(255,255,255,0.85); }
+    .hero .note a { color: #fff; font-weight: 600; }
+    .hero video { display: block; width: 100%; max-width: 260px; margin: 0 auto; border-radius: 22px; border: 3px solid rgba(255,255,255,0.85); box-shadow: 0 14px 34px rgba(0,0,0,0.35); background: #000; cursor: pointer; }
+    .hero .hint { text-align: center; font-size: 0.78rem; color: rgba(255,255,255,0.7); margin-top: 8px; }
+    @media (max-width: 760px) { .hero .inner { grid-template-columns: 1fr; gap: 32px; } .hero video { max-width: 210px; } }
 
-    /* ── NEW TO COACHING ── */
-    .beats { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-top: 32px; }
-    .beat { background: var(--white); border-radius: var(--radius); padding: 26px 24px; border-top: 4px solid var(--green); box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
-    .beat .num { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--green); color: var(--white); font-weight: 800; font-size: 0.95rem; margin-bottom: 12px; }
-    .beat h3 { font-size: 1.02rem; font-weight: 700; color: var(--green-dark); margin-bottom: 8px; }
-    .beat p { font-size: 0.92rem; color: var(--text-muted); line-height: 1.65; }
-    .free-banner { margin-top: 28px; text-align: center; font-size: 1.1rem; font-weight: 800; color: var(--green-dark); }
+    /* Three benefits */
+    .benefits { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-top: 26px; }
+    .benefit { background: var(--white); border-radius: var(--radius); padding: 24px 22px; border-top: 4px solid var(--green); box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+    .benefit h3 { font-size: 1.05rem; font-weight: 800; color: var(--green-dark); margin-bottom: 8px; }
+    .benefit p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.6; }
 
-    /* ── COACH BLOCKS ── */
-    .coach-blocks { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 10px; }
-    .coach-block { background: var(--off-white); border-radius: var(--radius); padding: 28px 26px; border-left: 4px solid var(--green); }
-    .coach-block h3 { font-size: 1.1rem; font-weight: 800; color: var(--green-dark); margin-bottom: 10px; }
-    .coach-block p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.7; }
-
-    /* ── SCREENSHOTS ── */
-    .shots-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; margin-top: 34px; max-width: 760px; margin-left: auto; margin-right: auto; }
-    @media (max-width: 540px) { .shots-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    a.shot-link { display: block; text-decoration: none; cursor: zoom-in; }
-    #lightbox {
-      display: none; position: fixed; inset: 0; z-index: 200;
-      background: rgba(0,0,0,0.88); align-items: center; justify-content: center;
-      padding: 24px; cursor: zoom-out;
-    }
+    /* Screenshots */
+    .shots-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; margin: 30px auto 0; max-width: 760px; }
+    @media (max-width: 540px) { .shots-grid { gap: 12px; } }
+    .shot { text-align: center; }
+    .shot-frame { aspect-ratio: 9 / 18; border-radius: 22px; border: 3px solid var(--green-dark); overflow: hidden; box-shadow: 0 10px 24px rgba(27,94,32,0.18); background: var(--off-white); }
+    .shot-frame img { width: 100%; height: 100%; object-fit: cover; }
+    .shot figcaption { margin-top: 10px; font-size: 0.85rem; font-weight: 600; color: var(--green-dark); }
+    a.shot-link { display: block; cursor: zoom-in; }
+    #lightbox { display: none; position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.88); align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; }
     #lightbox.open { display: flex; }
     #lightbox img { max-width: 100%; max-height: 100%; border-radius: 12px; }
-    .shot { text-align: center; }
-    .shot figcaption { margin-top: 10px; font-size: 0.85rem; font-weight: 600; color: var(--green-dark); }
 
-    /* ── FREE / PRO ── */
-    .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 30px; }
-    .tier { background: var(--white); border-radius: var(--radius); padding: 30px 26px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
-    .tier.pro { border: 2px solid var(--green); }
-    .tier h3 { font-size: 1.15rem; font-weight: 800; color: var(--green-dark); margin-bottom: 4px; }
-    .tier .tier-tag { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px; }
-    .tier ul { list-style: none; display: grid; gap: 10px; }
-    .tier li { padding-left: 26px; position: relative; font-size: 0.92rem; line-height: 1.55; color: var(--text); }
-    .tier li::before { content: '✓'; position: absolute; left: 0; font-weight: 800; color: var(--green-light); }
-    .tiers-note { margin-top: 18px; font-size: 0.85rem; color: var(--text-muted); text-align: center; }
+    .free-line { margin-top: 30px; text-align: center; font-size: 1.1rem; line-height: 1.6; }
+    .free-line strong { color: var(--green-dark); }
+    .free-line a { color: var(--green); font-weight: 700; }
 
-    /* ── FOR CLUBS ── */
-    .clubs-cta-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 26px; }
-    a.btn-solid {
-      display: inline-block; background: var(--white); color: var(--green-dark);
-      padding: 14px 30px; border-radius: var(--radius); text-decoration: none;
-      font-weight: 700; font-size: 1rem; transition: background 0.2s;
-    }
+    /* Bridge to clubs */
+    .bridge .inner { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; }
+    .bridge p { font-size: 1.02rem; line-height: 1.7; color: rgba(255,255,255,0.92); max-width: 600px; }
+    a.btn-solid { display: inline-block; background: var(--white); color: var(--green-dark); padding: 14px 30px; border-radius: var(--radius); text-decoration: none; font-weight: 700; }
     a.btn-solid:hover { background: var(--off-white); }
-    a.btn-outline {
-      display: inline-block; border: 2px solid rgba(255,255,255,0.8); color: var(--white);
-      padding: 12px 28px; border-radius: var(--radius); text-decoration: none;
-      font-weight: 700; font-size: 0.95rem; transition: background 0.2s;
-    }
-    a.btn-outline:hover { background: rgba(255,255,255,0.12); }
-    .price-anchor { font-size: 1.25rem; font-weight: 800; color: var(--white); margin: 18px 0 6px; }
-    .price-sub { font-size: 0.95rem; color: rgba(255,255,255,0.85); }
-    .band-green p.body, .band-dark p.body { font-size: 0.98rem; line-height: 1.7; color: rgba(255,255,255,0.92); max-width: 760px; }
 
-    /* ── CTA BAND / DEMO VIDEO ── */
-    .cta-band { text-align: center; }
-    .cta-band h2 { margin-bottom: 22px; }
-    .demo-video {
-      display: block;
-      width: 100%;
-      max-width: 300px;
-      margin: 0 auto 28px;
-      border-radius: 22px;
-      border: 3px solid var(--green-dark);
-      box-shadow: 0 12px 28px rgba(27,94,32,0.25);
-      cursor: pointer;
-      background: #000;
-    }
-    .demo-video-hint { font-size: 0.8rem; color: var(--text-muted); margin-top: -18px; margin-bottom: 26px; }
+    .parents { font-size: 1rem; line-height: 1.7; color: var(--text-muted); max-width: 720px; margin: 0 auto; text-align: center; }
 
-    /* ── CONTACT / FOOTER ── */
-    .contact-section { text-align: center; }
-    .contact-section a.email-btn {
-      display: inline-block; background: var(--green); color: var(--white);
-      padding: 14px 32px; border-radius: var(--radius); text-decoration: none;
-      font-weight: 600; font-size: 1rem; transition: background 0.2s; margin-top: 16px;
-    }
-    .contact-section a.email-btn:hover { background: var(--green-dark); }
     footer { background: var(--green-dark); color: rgba(255,255,255,0.7); text-align: center; padding: 24px 32px; font-size: 0.85rem; }
     footer a { color: rgba(255,255,255,0.85); text-decoration: underline; }
-    footer a:hover { color: var(--white); }
     footer .footer-links { margin-bottom: 8px; }
-    footer .footer-links a { margin: 0 12px; }
-
+    footer .footer-links a { margin: 0 12px; display: inline-block; }
     @media (max-width: 600px) { section { padding: 42px 16px; } .hero { padding: 48px 16px; } }
   </style>
 </head>
 <body>
 
-  <!-- NAV -->
   <nav>
     <a href="index.html" class="nav-brand">
       <img src="images/icon.png" alt="SquadManager Pro icon" />
@@ -246,18 +110,19 @@
     </a>
     <div class="nav-links">
       <a href="#download" class="nav-link">Download</a>
-      <a href="#clubs" class="nav-link">For Clubs</a>
-      <a href="privacy-policy.html" class="nav-link">Privacy Policy</a>
+      <a href="pricing.html" class="nav-link">Pricing</a>
+      <a href="clubs/" class="nav-link">For Clubs</a>
       <a href="app/" class="nav-link">Sign in</a>
     </div>
   </nav>
 
-  <!-- HERO -->
-  <section class="hero">
+  <!-- HERO: the Tuesday story -->
+  <section class="hero" id="download">
     <div class="inner">
       <div>
-        <h1>The assistant coach in your pocket</h1>
-        <p class="sub">SquadManager Pro brings professional coaching to community club volunteers at a fraction of the price. Plan sessions in minutes, set up real development pathways for your MiniRoos and juniors, and run match day like you've been coaching for years.</p>
+        <p class="kick">It's Tuesday.  Training's at five.</p>
+        <h1>How are you going to run it?</h1>
+        <p class="sub">Most community coaches are parents who put their hand up.  SquadManager Pro is the assistant coach in your pocket: tell it about your squad, and get tonight's session in minutes, with drills, timings and coaching points a parent can teach.</p>
         <div class="store-buttons">
           <a href="https://apps.apple.com/app/squadmanager-pro/id6761607447" target="_blank" rel="noopener" class="store-btn">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
@@ -268,198 +133,80 @@
             <span class="btn-text"><small>Get it on</small>Google Play</span>
           </a>
         </div>
-        <p class="web-note">Or use it on your computer at <a href="app/">squadmanagerpro.bworthyintelligence.com/app</a></p>
-        <p class="free-note">Free to start. Set up your squad in minutes.</p>
+        <p class="note">Free to start.  Or use it on your computer at <a href="app/">squadmanagerpro.bworthyintelligence.com/app</a></p>
       </div>
-      <div class="shot-frame">
-        <img src="images/screenshots/session-plan-web.png" alt="An AI-built session plan showing the session objective, timed activities and coaching tweaks" />
+      <div>
+        <video autoplay muted loop playsinline preload="metadata" poster="video/poster.jpg" title="Tap for sound" onclick="this.muted = !this.muted">
+          <source src="video/demo.mp4" type="video/mp4" />
+        </video>
+        <p class="hint">Tap the video for sound</p>
       </div>
     </div>
   </section>
 
-  <!-- NEW TO COACHING -->
+  <!-- THREE BENEFITS -->
   <section class="band-off">
     <div class="inner">
-      <h2>Never coached before? You're in the right place.</h2>
-      <p class="lead">Most community coaches are parents who put their hand up. Volunteering shouldn't mean having to develop a whole coaching plan from scratch, so the app helps you plot the course with three easy steps to get you started:</p>
-      <div class="beats">
-        <div class="beat">
-          <span class="num">1</span>
-          <h3>Tell it about your squad</h3>
-          <p>Age group and experience level. That's the whole setup.</p>
+      <h2 class="center">Everything a volunteer coach needs</h2>
+      <div class="benefits">
+        <div class="benefit">
+          <h3>Know what to teach</h3>
+          <p>A ready-made season pathway for your squad's age and level: what to teach, and in what order.</p>
         </div>
-        <div class="beat">
-          <span class="num">2</span>
-          <h3>Get a season pathway, ready made</h3>
-          <p>What to teach players at this level, in what order, with a playing philosophy to match. One tap and it's yours.</p>
+        <div class="benefit">
+          <h3>Sessions in minutes, not evenings</h3>
+          <p>A full session built for your squad, or your own from about 100 curated drills with step-by-step diagrams.</p>
         </div>
-        <div class="beat">
-          <span class="num">3</span>
-          <h3>Run sessions a parent can teach</h3>
-          <p>More than 100 free curated drills with step-by-step diagrams, clear coaching points and no jargon. Every session builds on your pathway, so you always know what to do on Tuesday night.</p>
-        </div>
-      </div>
-      <p class="free-banner">All of that is free. Not a trial. Free.</p>
-    </div>
-  </section>
-
-  <!-- FOR COACHES -->
-  <section>
-    <div class="inner">
-      <div class="kicker"><span>For coaches</span></div>
-      <h2>Everything a season asks of you, sorted</h2>
-      <div class="coach-blocks">
-        <div class="coach-block">
-          <h3>Get serious about player development</h3>
-          <p>A proper development pathway for every age band, from first-season MiniRoos to competitive juniors: what to teach, when to teach it, and the drills to teach it with. Watch each topic go from first introduced to second nature as the season unfolds.</p>
-        </div>
-        <div class="coach-block">
-          <h3>Session plans in minutes, not evenings</h3>
-          <p>Pick what you want to work on and your assistant coach builds the full session: warm-up to cool-down, timings, coaching points and diagrams. Not sure what to work on? Let the app recommend a focus, based on your playing philosophy, your development pathway and your recent training and match notes.</p>
-        </div>
-        <div class="coach-block">
+        <div class="benefit">
           <h3>Match day, handled</h3>
-          <p>Fixtures import themselves from league platforms like Dribl. Line-ups take seconds, and the sub planner builds a fair rotation for you, then prompts each change during the game. Record goals, assists and subs as they happen: the stats that matter to your team keep themselves, and parents follow along live from anywhere.</p>
-        </div>
-        <div class="coach-block">
-          <h3>A season worth talking about</h3>
-          <p>Pre-game talks in your team's own voice. Post-match analysis that reads your notes, not just the scoreline. And when the season wraps up, Pro gives you a presentation night speech kit: the story of your season, with a paragraph worth reading aloud for every single player.</p>
+          <p>Line-ups in seconds, fair game time for every player, and a live score parents can follow from anywhere.</p>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- SCREENSHOTS -->
-  <section class="band-off">
-    <div class="inner">
-      <h2 style="text-align:center;">A look inside the app</h2>
       <div class="shots-grid">
         <figure class="shot">
-          <a class="shot-link" href="images/screenshots/recommend-focus-area-full.png"><div class="shot-frame"><img loading="lazy" src="images/screenshots/recommend-focus-area-web.png" alt="Recommended focus areas screen analysing recent matches and training" /></div></a>
+          <a class="shot-link" href="images/screenshots/recommend-focus-area-full.png"><div class="shot-frame"><img loading="lazy" src="images/screenshots/recommend-focus-area-web.png" alt="Recommended focus areas, based on recent matches and training" /></div></a>
           <figcaption>It tells you what to train next</figcaption>
         </figure>
         <figure class="shot">
-          <a class="shot-link" href="images/screenshots/drill-diagram-full.png"><div class="shot-frame"><img loading="lazy" src="images/screenshots/drill-diagram-web.png" alt="A drill page with a step-by-step pitch diagram and coaching points" /></div></a>
+          <a class="shot-link" href="images/screenshots/drill-diagram-full.png"><div class="shot-frame"><img loading="lazy" src="images/screenshots/drill-diagram-web.png" alt="A drill with a step-by-step pitch diagram and coaching points" /></div></a>
           <figcaption>Drills a parent can teach</figcaption>
         </figure>
         <figure class="shot">
-          <a class="shot-link" href="images/screenshots/pathway-full.png"><div class="shot-frame"><img loading="lazy" src="images/screenshots/pathway-web.png" alt="A squad development pathway with topics progressing through stages" /></div></a>
+          <a class="shot-link" href="images/screenshots/pathway-full.png"><div class="shot-frame"><img loading="lazy" src="images/screenshots/pathway-web.png" alt="A squad's development pathway, with topics progressing through stages" /></div></a>
           <figcaption>Know what to teach all season</figcaption>
         </figure>
-        <figure class="shot">
-          <a class="shot-link" href="images/screenshots/live-match-full.png"><div class="shot-frame"><img loading="lazy" src="images/screenshots/live-match-web.png" alt="Live match recording with events synced to the match clock" /></div></a>
-          <figcaption>Record the match as it happens</figcaption>
-        </figure>
-        <figure class="shot">
-          <a class="shot-link" href="images/screenshots/season-review-full.png"><div class="shot-frame"><img loading="lazy" src="images/screenshots/season-review-web.png" alt="The season review story ready to read at presentation night" /></div></a>
-          <figcaption>Presentation night, written for you</figcaption>
-        </figure>
-        <figure class="shot">
-          <a class="shot-link" href="images/screenshots/checklist-full.png"><div class="shot-frame"><img loading="lazy" src="images/screenshots/checklist-web.png" alt="The coach dashboard with the guided setup checklist" /></div></a>
-          <figcaption>From download to first session, guided</figcaption>
-        </figure>
       </div>
+
+      <p class="free-line"><strong>Free to start, and free to keep:</strong> the drill library, your pathway and every squad feature.  Pro when you want more.  <a href="pricing.html">See pricing</a></p>
     </div>
   </section>
 
-  <!-- FREE TO PRO SEGUE -->
+  <!-- BRIDGE TO CLUBS -->
+  <section class="band-green bridge">
+    <div class="inner">
+      <div>
+        <h2>Coaching at a club?  Bring it to your club.</h2>
+        <p>When the whole club trains from the same plan, every coach is carried by it, and the club's coaching stays when volunteers move on.</p>
+      </div>
+      <a href="clubs/" class="btn-solid">SquadManager Pro for clubs</a>
+    </div>
+  </section>
+
+  <!-- PARENTS, one line -->
   <section>
     <div class="inner">
-      <h2>Free gets you coaching. Pro makes it yours.</h2>
-      <p class="lead">Everything above, apart from the presentation night speech kit, is the free app: full squad management, the curated drill library, your starter pathway and philosophy, and a chance to try out live matches and the AI assistant. Pro is what it feels like when the assistant coach is simply there, every week, helping you plan every session, prepare for every match and keeping track for you.</p>
-      <div class="tiers">
-        <div class="tier">
-          <h3>Free</h3>
-          <p class="tier-tag">A complete coaching kit for a real season</p>
-          <ul>
-            <li>Every squad management feature, unlimited players and fixtures</li>
-            <li>The full curated library: more than 100 drills with original diagrams</li>
-            <li>A ready-made season pathway and playing philosophy</li>
-            <li>Live match days to get you started, with the supporter live view</li>
-            <li>10 free AI generations to start, then a monthly taste, with a fresh 10 every new season</li>
-          </ul>
-        </div>
-        <div class="tier pro">
-          <h3>Pro</h3>
-          <p class="tier-tag">The same app, tuned to your squad</p>
-          <ul>
-            <li>Plan every session and prep every match, all season long: as much as your season calls for</li>
-            <li>Record unlimited live match days</li>
-            <li>Customise your own playing philosophy to drive your squad's development, rather than coaching to a default</li>
-            <li>Full multi-season match stats history, plus which positions and combinations actually work for your squad</li>
-            <li>A pathway that updates itself: the AI reads your session and match notes and suggests each topic's progress</li>
-            <li>A presentation night speech kit when the season wraps up: the story of your season and a paragraph for every player</li>
-          </ul>
-        </div>
-      </div>
-      <p class="tiers-note">Pro pricing is shown in the app. Coaching at a club? Club-wide licences below.</p>
+      <p class="parents"><strong>Parents and supporters:</strong> follow your child's fixtures, results and season, with your first live matches free to watch as they happen.</p>
     </div>
   </section>
 
-  <!-- FOR CLUBS -->
-  <section class="band-green" id="clubs">
-    <div class="inner">
-      <div class="kicker"><span>For clubs</span></div>
-      <h2>For club administrators and technical directors</h2>
-      <p class="body">Your club's coaching philosophy, methodology and development pathways should be assets the club owns, not knowledge that walks out the door when a coach moves on. The club area gives administrators and coordinators one view of the club: what needs attention and what ran across every squad this week; every squad with its coaches and what it has delivered this season; training plans pushed to any squad or the whole club, with delivery and drill feedback visible per plan; position profiles carrying the club's own coaching points by age band; every coach's Working with Children Check and coaching qualifications in one list; and a readiness report the committee can read. Standardise your methodology from MiniRoos up, and when coaches change, your IP and your record stay with the club.</p>
-      <p class="price-anchor">Club licences from $24.99 per squad per year, two coach seats included</p>
-      <p class="price-sub">Each squad licence covers the coach and an assistant: $29.99 a year for clubs with fewer than 10 squads, $27.99 for 10 to 19, $24.99 for 20 or more. Add families for 30 per cent of the squad price, giving every squad up to 30 supporter seats. Club administrator and technical director seats are $49.99 a year. At 20 squads that is $12.50 a coach, instead of $29.99 going it alone.</p>
-      <p class="body" style="margin-top: 18px;">Licences are assigned centrally, so each coach opens the app to find their squad, their pathway and the club's methodology already waiting, no setup required of them.</p>
-      <div class="clubs-cta-row">
-        <a href="mailto:info@bworthyintelligence.com?subject=Club%20licence%20enquiry" class="btn-solid">Email us about a club licence</a>
-        <a href="clubs/" class="btn-outline">Get the one-page summary for your committee</a>
-      </div>
-      <p class="email-inline">Or email <a href="mailto:info@bworthyintelligence.com">info@bworthyintelligence.com</a></p>
-    </div>
-  </section>
-
-  <!-- FOR PARENTS & SUPPORTERS -->
-  <section>
-    <div class="inner">
-      <div class="kicker"><span>For parents and supporters</span></div>
-      <h2>For the sideline you can't always be on</h2>
-      <p class="lead">Stay close to your child's football journey, no matter how busy life gets. Follow their matches live as they happen, see their development across the season, and catch every milestone, all tailored to your child, so you're in the loop even when you can't make it to the ground. Free for every parent, always.</p>
-    </div>
-  </section>
-
-  <!-- DOWNLOAD CTA (doubles as the reserved demo video slot) -->
-  <section class="cta-band band-off" id="download">
-    <div class="inner">
-      <h2>Your next session is minutes away</h2>
-      <video class="demo-video" autoplay muted loop playsinline preload="metadata" poster="video/poster.jpg" title="Tap for sound" onclick="this.muted = !this.muted">
-        <source src="video/demo.mp4" type="video/mp4" />
-      </video>
-      <p class="demo-video-hint">Tap the video for sound</p>
-      <div class="store-buttons centered">
-        <a href="https://apps.apple.com/app/squadmanager-pro/id6761607447" target="_blank" rel="noopener" class="store-btn">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-          <span class="btn-text"><small>Download on the</small>App Store</span>
-        </a>
-        <a href="https://play.google.com/store/apps/details?id=com.squadmanagerpro" target="_blank" rel="noopener" class="store-btn">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M3.18 23.76c.3.17.64.22.99.14l12.49-7.18-2.79-2.79-10.69 9.83zM.54 1.1C.2 1.46 0 2.02 0 2.73v18.54c0 .71.2 1.27.54 1.63l.08.08 10.38-10.38v-.24L.62 1.02l-.08.08zM20.12 10.5l-2.67-1.54-3.12 3.12 3.12 3.12 2.69-1.55c.77-.44.77-1.16-.02-1.61v-.54zM4.17.24L16.66 7.42l-2.79 2.79L3.18.38C3.48.21 3.87.18 4.17.24z"/></svg>
-          <span class="btn-text"><small>Get it on</small>Google Play</span>
-        </a>
-      </div>
-      <p class="web-note centered">Or use it on your computer at <a href="app/">squadmanagerpro.bworthyintelligence.com/app</a></p>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section class="contact-section">
-    <div class="inner">
-      <h2>Get in touch</h2>
-      <p class="lead" style="margin: 0 auto;">Have a question, need support, or want to learn more? We'd love to hear from you.</p>
-      <a href="mailto:info@bworthyintelligence.com" class="email-btn">Email us</a>
-      <p class="email-inline" style="color: var(--text-muted);">Or write to <a href="mailto:info@bworthyintelligence.com" style="color: var(--green-dark);">info@bworthyintelligence.com</a></p>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
   <footer>
     <div class="footer-links">
+      <a href="pricing.html">Pricing</a>
+      <a href="clubs/">For Clubs</a>
       <a href="privacy-policy.html">Privacy Policy</a>
       <a href="terms-of-service.html">Terms of Service</a>
-      <a href="clubs/">For Clubs</a>
+      <a href="delete-account.html">Delete your account</a>
       <a href="mailto:info@bworthyintelligence.com">Contact</a>
     </div>
     &copy; 2026 B.Worthy Intelligence Pty Ltd. Built for community football clubs. All rights reserved.
@@ -470,15 +217,12 @@
   (function () {
     var box = document.getElementById('lightbox');
     var img = document.getElementById('lightbox-img');
+    function close() { box.classList.remove('open'); img.src = ''; }
     document.querySelectorAll('a.shot-link').forEach(function (a) {
-      a.addEventListener('click', function (e) {
-        e.preventDefault();
-        img.src = a.getAttribute('href');
-        box.classList.add('open');
-      });
+      a.addEventListener('click', function (e) { e.preventDefault(); img.src = a.getAttribute('href'); box.classList.add('open'); });
     });
-    box.addEventListener('click', function () { box.classList.remove('open'); img.src = ''; });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { box.classList.remove('open'); img.src = ''; } });
+    box.addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   })();
 </script>
 </body>

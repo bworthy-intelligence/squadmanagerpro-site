@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Club Summary | SquadManager Pro</title>
+  <meta name="description" content="One licence, every coach equipped, and your club's coaching methodology retained when volunteers move on. From $24.99 per squad per year, covering the coach and an assistant." />
+  <link rel="icon" type="image/png" href="../images/icon.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SquadManager Pro for clubs" />
+  <meta property="og:description" content="One licence, every coach equipped, and your club's coaching methodology retained when volunteers move on." />
+  <meta property="og:image" content="https://squadmanagerpro.bworthyintelligence.com/images/social-card.png" />
+  <meta property="og:url" content="https://squadmanagerpro.bworthyintelligence.com/clubs/one-pager.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --green:      #2E7D32;
+      --green-dark: #1B5E20;
+      --green-light:#4CAF50;
+      --white:      #ffffff;
+      --off-white:  #f5f7f5;
+      --text:       #1a1a1a;
+      --text-muted: #555;
+      --radius:     10px;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: var(--white);
+    }
+
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 32px; background: var(--green-dark);
+    }
+    .topbar .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .topbar .brand img { width: 32px; height: 32px; border-radius: 7px; }
+    .topbar .brand span { font-size: 1rem; font-weight: 700; color: var(--white); }
+    .topbar a.back { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.88rem; }
+    .topbar a.back:hover { color: var(--white); }
+
+    .page { max-width: 760px; margin: 0 auto; padding: 44px 28px 56px; }
+
+    header.doc h1 { font-size: 1.9rem; font-weight: 800; color: var(--green-dark); margin-bottom: 10px; }
+    header.doc p.intro { font-size: 1.05rem; line-height: 1.7; color: var(--text-muted); }
+
+    .block { margin-top: 34px; padding: 26px 26px; background: var(--off-white); border-radius: var(--radius); border-left: 4px solid var(--green); }
+    .block h2 { font-size: 1.12rem; font-weight: 800; color: var(--green-dark); margin-bottom: 10px; }
+    .block p, .block li { font-size: 0.95rem; line-height: 1.7; color: var(--text); }
+    .block ul { list-style: none; margin-top: 8px; display: grid; gap: 8px; }
+    .block li { padding-left: 24px; position: relative; }
+    .block a { color: var(--green-dark); font-weight: 600; }
+    .block li::before { content: '✓'; position: absolute; left: 0; font-weight: 800; color: var(--green-light); }
+
+    .price-line { margin-top: 12px; font-size: 1.15rem; font-weight: 800; color: var(--green-dark); }
+    .price-note { font-size: 0.92rem; color: var(--text-muted); margin-top: 4px; }
+    .price-table { width: 100%; max-width: 420px; border-collapse: collapse; margin: 14px 0 10px; font-size: 0.95rem; }
+    .price-table th, .price-table td { text-align: left; padding: 7px 10px; border-bottom: 1px solid #d9ded9; }
+    .price-table th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.4px; color: var(--text-muted); font-weight: 700; }
+    .price-table td:last-child, .price-table th:last-child { text-align: right; white-space: nowrap; }
+    .price-lines { list-style: none; margin-top: 8px; display: grid; gap: 6px; }
+    .price-lines li { padding-left: 0; font-size: 0.95rem; line-height: 1.6; }
+    .price-lines li::before { content: none; }
+
+    .contact-block { margin-top: 38px; text-align: center; }
+    .contact-block a.email-btn {
+      display: inline-block; background: var(--green); color: var(--white);
+      padding: 13px 30px; border-radius: var(--radius); text-decoration: none;
+      font-weight: 700; font-size: 0.98rem;
+    }
+    .contact-block a.email-btn:hover { background: var(--green-dark); }
+    .contact-block .email-text { margin-top: 12px; font-size: 0.92rem; color: var(--text-muted); }
+    .contact-block .email-text a { color: var(--green-dark); font-weight: 600; }
+    .contact-block .site-url { margin-top: 6px; font-size: 0.88rem; color: var(--text-muted); }
+
+
+    .print-hint { text-align: center; margin-top: 30px; font-size: 0.82rem; color: var(--text-muted); }
+
+    footer { text-align: center; padding: 20px; font-size: 0.8rem; color: var(--text-muted); }
+
+    /* Print: clean black-on-white one-pager that PDFs from the browser */
+    @media print {
+      .topbar, .print-hint, footer { display: none; }
+      .page { padding: 0; max-width: none; }
+      .block { background: none; border: 1px solid #ccc; border-left: 4px solid #2E7D32; break-inside: avoid; }
+      .contact-block a.email-btn { display: none; }
+      .contact-block .email-text { font-size: 1rem; }
+      body { color: #000; font-size: 9.5pt; }
+      @page { size: A4; margin: 10mm 12mm; }
+      header.doc h1 { font-size: 15pt; margin-bottom: 3px; }
+      header.doc p.intro { font-size: 9.5pt; line-height: 1.35; }
+      .block { margin-top: 7px; padding: 7px 11px; }
+      .block h2 { font-size: 10.5pt; margin-bottom: 3px; }
+      .block p, .block li { font-size: 9pt; line-height: 1.35; }
+      .block ul { gap: 1px; margin-top: 2px; }
+      .block li { padding-left: 16px; }
+      .price-line { font-size: 9.5pt; margin-top: 3px; }
+      .price-table { margin: 4px 0 3px; font-size: 9pt; }
+      .price-table th, .price-table td { padding: 1px 8px; }
+      .price-table th { font-size: 7.5pt; }
+      .price-lines { gap: 1px; margin-top: 2px; }
+      .contact-block { margin-top: 6px; }
+      .contact-block .email-text { font-size: 9pt; margin-top: 2px; }
+      .contact-block .site-url { margin-top: 1px; font-size: 8pt; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <a href="../" class="brand">
+      <img src="../images/icon.png" alt="SquadManager Pro icon" />
+      <span>SquadManager Pro</span>
+    </a>
+    <a href="./" class="back">← SquadManager Pro for clubs</a>
+  </div>
+
+  <div class="page">
+    <header class="doc">
+      <h1>SquadManager Pro for clubs</h1>
+      <p class="intro">For club administrators and technical directors: one licence, every coach equipped, and your club's coaching methodology retained when volunteers move on. Built for community football clubs serious about player development.</p>
+    </header>
+
+    <div class="block">
+      <h2>1. Every coach gets the full kit</h2>
+      <ul>
+        <li>Session planning three ways: pick a plan the club has curated and shared, let the AI session planner build one for the squad's age and level, or choose your own drills. A time-poor volunteer coach has a session in minutes, and the club can make its coaches' lives easier by curating and sharing plans</li>
+        <li>Pre-match talks, match reports and end-of-season reviews generated for the coach, saving time and increasing engagement</li>
+        <li>More than 100 curated drills with step-by-step diagrams a first-time coach can teach, and a session plan the coach can print or share as a PDF</li>
+        <li>Fixture import, line-ups, a sub planner that builds fair game time for you, live match recording, and live matches parents can follow from anywhere</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h2>2. The club keeps its IP, and sees it delivered</h2>
+      <p>Club administrators and coordinators get their own view of the club, in five tabs:</p>
+      <ul>
+        <li><strong>Overview:</strong> what needs the club's attention this week, and what actually ran across every squad: sessions, match reports, coach notes and drill feedback</li>
+        <li><strong>Squads:</strong> every squad, who coaches it and what it has run this season. Squads roll into the new season with their history staying with the squad, even as volunteer coaches come and go</li>
+        <li><strong>Coaching:</strong> the club's playing philosophy and values, which also inform the app's coaching assistant tools; training plans pushed to any squad or the whole club, with delivery and drill feedback visible per plan; and position profiles where the club layers its own coaching points as players move through their development</li>
+        <li><strong>People:</strong> every coach and admin in one list, with their Working with Children Check and coaching qualifications, and reminders before either lapses</li>
+        <li><strong>Admin:</strong> assigning licence seats, rolling from one season to the next, and assessing the club's overall status, with a report the committee can read as a PDF</li>
+      </ul>
+      <p>Age-range coordinators filter for their age cohorts, so the MiniRoos coordinator's view shows only MiniRoos squads. When coaches change, the methodology and the record stay with the club.</p>
+      <p>Coaches can also see which positions and combinations actually work for their squad, measured honestly against their own team's level rather than a flattering scoreline.</p>
+    </div>
+
+    <div class="block">
+      <h2>3. Simple pricing</h2>
+      <p class="price-line">One squad licence a year per squad, two coach seats included</p>
+      <table class="price-table">
+        <thead><tr><th>Squads licensed</th><th>Per squad, per year</th></tr></thead>
+        <tbody>
+          <tr><td>Fewer than 10</td><td>$29.99</td></tr>
+          <tr><td>10 to 19</td><td>$27.99</td></tr>
+          <tr><td>20 or more</td><td>$24.99</td></tr>
+        </tbody>
+      </table>
+      <ul class="price-lines">
+        <li>Two coach seats per squad, for the coach and an assistant: at 20 squads that is $12.50 a coach, against $29.99 going it alone.</li>
+        <li>Families: add 30 per cent of the squad price for up to 30 supporter seats per squad.</li>
+        <li>Club administrator or technical director seat: $49.99 a year.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h2>4. Player data and child safety</h2>
+      <ul>
+        <li>Players have no accounts and are never shown a ranking</li>
+        <li>A parent follows their own child only after the coach approves them, and sees nothing about anyone else's child</li>
+        <li>Ratings and coach notes are for coaches unless the coach chooses to open them, and there is no messaging to children</li>
+        <li>The club records each junior coach's Working with Children Check and coaching qualifications, with reminders before either lapses</li>
+        <li>Data sits in a private database with access controlled row by row, never sold or used for advertising. Full details in our <a href="../privacy-policy.html">privacy policy</a></li>
+      </ul>
+    </div>
+
+
+    <div class="contact-block">
+      <p class="email-text"><a href="./#get-started">Get started</a> or write to <a href="mailto:info@bworthyintelligence.com">info@bworthyintelligence.com</a></p>
+      <p class="site-url">squadmanagerpro.bworthyintelligence.com</p>
+    </div>
+
+    <p class="print-hint">Committee member? Print or save this page as a PDF and pass it on.</p>
+  </div>
+
+  <footer>&copy; 2026 B.Worthy Intelligence Pty Ltd. All rights reserved.</footer>
+
+</body>
+</html>
